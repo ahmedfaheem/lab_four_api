@@ -1,0 +1,313 @@
+{
+	"info": {
+		"_postman_id": "lab-four-api-collection",
+		"name": "Lab 4B - Rails API (Users & Posts)",
+		"description": "API collection for Lab 4B - Rails API mode. Covers all CRUD operations for User and Post resources with a 1:M relationship.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "GET All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users"]
+						},
+						"description": "Retrieve all users from the database."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "[{\"id\":1,\"name\":\"Alice Johnson\",\"email\":\"alice@example.com\",\"created_at\":\"2026-06-14T11:05:44.665Z\",\"updated_at\":\"2026-06-14T11:05:44.665Z\"},{\"id\":2,\"name\":\"Bob Smith\",\"email\":\"bob@example.com\",\"created_at\":\"2026-06-14T11:05:44.677Z\",\"updated_at\":\"2026-06-14T11:05:44.677Z\"}]"
+						}
+					]
+				},
+				{
+					"name": "GET User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "1"]
+						},
+						"description": "Retrieve a single user by their ID."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "{\"id\":1,\"name\":\"Alice Johnson\",\"email\":\"alice@example.com\",\"created_at\":\"2026-06-14T11:05:44.665Z\",\"updated_at\":\"2026-06-14T11:05:44.665Z\"}"
+						}
+					]
+				},
+				{
+					"name": "POST Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Charlie Brown\",\n    \"email\": \"charlie@example.com\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users"]
+						},
+						"description": "Create a new user."
+					},
+					"response": [
+						{
+							"name": "201 Created",
+							"status": "Created",
+							"code": 201,
+							"body": "{\"id\":3,\"name\":\"Charlie Brown\",\"email\":\"charlie@example.com\",\"created_at\":\"2026-06-14T11:07:10.474Z\",\"updated_at\":\"2026-06-14T11:07:10.474Z\"}"
+						}
+					]
+				},
+				{
+					"name": "PATCH Update User",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": {\n    \"name\": \"Charlie Updated\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users/3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "3"]
+						},
+						"description": "Update an existing user by ID."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "{\"name\":\"Charlie Updated\",\"id\":3,\"email\":\"charlie@example.com\",\"created_at\":\"2026-06-14T11:07:10.474Z\",\"updated_at\":\"2026-06-14T11:07:10.496Z\"}"
+						}
+					]
+				},
+				{
+					"name": "DELETE User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users/3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["users", "3"]
+						},
+						"description": "Delete a user by ID. Also deletes associated posts (dependent: :destroy)."
+					},
+					"response": [
+						{
+							"name": "204 No Content",
+							"status": "No Content",
+							"code": 204,
+							"body": ""
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Posts",
+			"item": [
+				{
+					"name": "GET All Posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/posts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts"]
+						},
+						"description": "Retrieve all posts from the database."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "[{\"id\":1,\"title\":\"Alice's First Post\",\"body\":\"Hello from Alice!\",\"user_id\":1,\"created_at\":\"2026-06-14T11:05:44.698Z\",\"updated_at\":\"2026-06-14T11:05:44.698Z\"},{\"id\":2,\"title\":\"Alice's Second Post\",\"body\":\"Rails API is awesome.\",\"user_id\":1,\"created_at\":\"2026-06-14T11:05:44.706Z\",\"updated_at\":\"2026-06-14T11:05:44.706Z\"},{\"id\":3,\"title\":\"Bob's First Post\",\"body\":\"Learning REST with Rails.\",\"user_id\":2,\"created_at\":\"2026-06-14T11:05:44.714Z\",\"updated_at\":\"2026-06-14T11:05:44.714Z\"}]"
+						}
+					]
+				},
+				{
+					"name": "GET Post by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/posts/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "1"]
+						},
+						"description": "Retrieve a single post by its ID."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "{\"id\":1,\"title\":\"Alice's First Post\",\"body\":\"Hello from Alice!\",\"user_id\":1,\"created_at\":\"2026-06-14T11:05:44.698Z\",\"updated_at\":\"2026-06-14T11:05:44.698Z\"}"
+						}
+					]
+				},
+				{
+					"name": "POST Create Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"post\": {\n    \"title\": \"New Test Post\",\n    \"body\": \"Created via API\",\n    \"user_id\": 1\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/posts",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts"]
+						},
+						"description": "Create a new post belonging to a user (requires user_id)."
+					},
+					"response": [
+						{
+							"name": "201 Created",
+							"status": "Created",
+							"code": 201,
+							"body": "{\"id\":4,\"title\":\"New Test Post\",\"body\":\"Created via API\",\"user_id\":1,\"created_at\":\"2026-06-14T11:07:10.585Z\",\"updated_at\":\"2026-06-14T11:07:10.585Z\"}"
+						}
+					]
+				},
+				{
+					"name": "PATCH Update Post",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"post\": {\n    \"title\": \"Updated Test Post\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/posts/4",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "4"]
+						},
+						"description": "Update an existing post by ID."
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"status": "OK",
+							"code": 200,
+							"body": "{\"title\":\"Updated Test Post\",\"user_id\":1,\"id\":4,\"body\":\"Created via API\",\"created_at\":\"2026-06-14T11:07:10.585Z\",\"updated_at\":\"2026-06-14T11:07:10.601Z\"}"
+						}
+					]
+				},
+				{
+					"name": "DELETE Post",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/posts/4",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["posts", "4"]
+						},
+						"description": "Delete a post by ID."
+					},
+					"response": [
+						{
+							"name": "204 No Content",
+							"status": "No Content",
+							"code": 204,
+							"body": ""
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
